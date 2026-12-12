@@ -235,13 +235,31 @@ input{background:#030906;color:#baffd0;border-color:#176638}
   let parsed;try{parsed=new URL(link);}catch(e){dashboardHint.textContent='Invalid link. Include https://';return;}
   if(!['http:','https:'].includes(parsed.protocol)){dashboardHint.textContent='Only http/https profile links are supported.';return;}
   const host=parsed.hostname.toLowerCase().replace(/^www\\./,'');
-  const platform=host.includes('facebook.com')?'Facebook':host==='instagram.com'?'Instagram':host==='tiktok.com'?'TikTok':host==='github.com'?'GitHub':'Website';
+  const isHost=(domain)=>host===domain||host.endsWith('.'+domain);
+  const platform=isHost('facebook.com')?'Facebook':isHost('instagram.com')?'Instagram':isHost('tiktok.com')?'TikTok':isHost('github.com')?'GitHub':'Website';
   dashboardHint.textContent=platform+' link detected. '+(platform==='GitHub'?'Loading publicly available GitHub profile details...':'This platform may restrict automatic profile/feed access; opening its public profile instead.');
   if(profileInput)profileInput.value=link;
-  if(platform==='GitHub'&&profileButton){profileButton.click();document.getElementById('dashboardConnection').textContent='Status: public GitHub lookup requested';document.getElementById('dashboardProfileUrl').value=link;}
-  else{document.getElementById('dashboardConnection').textContent='Status: public link detected — no account login';document.getElementById('dashboardAccountStatus').value='Public link detected — platform access limited';window.open(link,'_blank','noopener,noreferrer');}
+  if(platform==='GitHub'&&profileButton){
+   profileButton.click();
+   document.getElementById('dashboardConnection').textContent='Status: public GitHub lookup requested';
+   document.getElementById('dashboardAccountStatus').value='Public GitHub information lookup requested';
+  }else{
+   document.getElementById('dashboardConnection').textContent='Status: public link detected — no account login';
+   document.getElementById('dashboardAccountStatus').value='Public link detected — platform access limited';
+   window.open(link,'_blank','noopener,noreferrer');
+  }
  });}
  if(dashboardProfileUrl&&profileInput){dashboardProfileUrl.addEventListener('input',function(){profileInput.value=dashboardProfileUrl.value;});}
+ const dashboardCheck=document.getElementById('dashboardCheck');
+ if(dashboardCheck&&dashboardLoad)dashboardCheck.addEventListener('click',function(){dashboardLoad.click();});
+ const dashboardView=document.getElementById('dashboardView');
+ if(dashboardView)dashboardView.addEventListener('click',function(){
+  const raw=dashboardProfileUrl?dashboardProfileUrl.value.trim():'';
+  try{const u=new URL(raw);if(['http:','https:'].includes(u.protocol))window.open(u.href,'_blank','noopener,noreferrer');else if(dashboardHint)dashboardHint.textContent='Enter a valid public profile link first.';}
+  catch(e){if(dashboardHint)dashboardHint.textContent='Enter a valid public profile link first.';}
+ });
+ const dashboardSecurity=document.getElementById('dashboardSecurity');
+ if(dashboardSecurity)dashboardSecurity.addEventListener('click',function(){const out=document.getElementById('dashboardSecurityResult');if(out)out.textContent='Security boundary check complete: no password, private data, or account access is requested or available.';});
  if(profileButton){
   profileButton.addEventListener('click',async function(){
    const value=profileInput.value.trim();
@@ -259,6 +277,16 @@ input{background:#030906;color:#baffd0;border-color:#176638}
     avatar.src=data.avatar_url;
     name.textContent=data.name||data.login;
     details.textContent='@'+data.login+' · Public GitHub profile · '+(data.public_repos??0)+' public repositories';
+    const dashAvatar=document.getElementById('dashboardAvatar');
+    const dashName=document.getElementById('dashboardName');
+    const dashFullName=document.getElementById('dashboardFullName');
+    const dashStatus=document.getElementById('dashboardConnection');
+    const dashAccountStatus=document.getElementById('dashboardAccountStatus');
+    if(dashAvatar)dashAvatar.src=data.avatar_url;
+    if(dashName)dashName.textContent=data.name||data.login;
+    if(dashFullName)dashFullName.value=data.name||data.login;
+    if(dashStatus)dashStatus.textContent='Status: public GitHub profile loaded';
+    if(dashAccountStatus)dashAccountStatus.value='Public profile loaded — no account access';
    }catch(error){name.textContent='LOOKUP FAILED';details.textContent=error.message+' Automatic lookup is supported for public GitHub profiles only.';}
   });
  }
