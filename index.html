@@ -1,313 +1,57 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0f172a">
-<title>My Termux Project</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050807">
+<title>Public Profile Viewer</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:white}
-nav{padding:20px;background:#111827;display:flex;justify-content:space-between;align-items:center}
-nav a{color:#38bdf8;text-decoration:none}
-main{text-align:center;padding:70px 20px 35px}
-h1{font-size:36px;color:#38bdf8}
-h2{color:#38bdf8}
-p{color:#cbd5e1;line-height:1.7}
-.btn,.tool-link,button{display:inline-block;background:#0284c7;color:white;padding:13px 18px;border:0;border-radius:8px;text-decoration:none;margin:6px;cursor:pointer;font-weight:bold}
-.btn:hover,.tool-link:hover,button:hover{background:#0369a1}
-section{text-align:center;padding:30px 15px;max-width:1000px;margin:auto}
-.panel{background:#111827;border:1px solid #263b55;border-radius:12px;padding:20px;margin:16px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}
-.tool-link{display:block;text-align:left;margin:0;background:#172b43}
-input{width:100%;padding:13px;border:1px solid #38536e;border-radius:8px;background:#0f172a;color:white;margin:8px 0}
-#result{overflow-wrap:anywhere;text-align:left;padding:12px;border-radius:8px;background:#0f172a}
-footer{text-align:center;padding:25px;color:#94a3b8;background:#111827;margin-top:25px}
-small{color:#94a3b8}
-
-/* CYBER CONSOLE THEME */
-body{background:#050807;color:#d7ffe6;font-family:Consolas,Monaco,monospace}
-nav,footer{background:#080f0c;border-color:#123d27}
-nav a,h1,h2{color:#39ff88}
-h1{letter-spacing:2px;text-shadow:0 0 14px #00ff66}
-p{color:#a7cdb5}
-.panel{background:#08120d;border:1px solid #176638;box-shadow:0 0 18px #00ff6615}
-.btn,.tool-link,button{background:#075b31;color:#d9ffe7;border:1px solid #20b65b}
-.btn:hover,.tool-link:hover,button:hover{background:#0b8244}
-input{background:#030906;color:#baffd0;border-color:#176638}
-.cyber-title{color:#52ff91;text-shadow:0 0 10px #00ff66}
-.terminal{background:#020503;border:1px solid #1a6a3b;border-radius:8px;padding:14px;text-align:left;min-height:170px;max-height:250px;overflow:auto;color:#62ff9b;font-size:12px;line-height:1.65;white-space:pre-wrap}
-.progress-track{height:13px;background:#14251b;border:1px solid #24633d;border-radius:20px;overflow:hidden;margin:14px 0}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#087b3a,#67ff9d);box-shadow:0 0 14px #00ff66;transition:width .35s}
-.status-line{color:#6effa1;font-size:12px}
-.profile-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;text-align:left}
-.avatar{width:104px;height:104px;border-radius:50%;object-fit:cover;border:2px solid #39ff88;box-shadow:0 0 20px #00ff6655;background:#101a13}
-#scanButton:disabled{opacity:.55;cursor:wait}
-
-
-/* ACCOUNT DASHBOARD - reference-inspired layout */
-.account-dashboard{max-width:1180px;margin:24px auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;text-align:left;color:#172033;font-family:Arial,sans-serif}
-.account-sidebar,.account-main-card{background:#f8faff;color:#172033;border:1px solid #dce5f7;border-radius:12px;box-shadow:0 4px 16px #0002;overflow:hidden}
-.account-sidebar h3,.account-main-card h2{color:#172033;text-align:center;margin:0;padding:22px 16px;border-bottom:1px solid #e4e8f0}
-.account-menu{padding:14px}.account-menu-label{color:#8792a5;font-size:13px;margin:20px 8px 8px}
-.account-menu-item{display:block;padding:13px 12px;margin:4px 0;border-radius:8px;color:#344054;text-decoration:none;font-family:Arial,sans-serif}
-.account-menu-item.active,.account-menu-item:hover{background:#edf2fc;color:#2459a6}
-.account-main{min-width:0}.account-main-card{margin-bottom:18px;padding-bottom:16px}
-.account-profile-head{margin:18px 16px;padding:20px;background:#edf2ff;border-radius:10px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.account-profile-avatar{width:112px;height:112px;object-fit:cover;border-radius:50%;background:#dce3ef;border:3px solid white}
-.account-profile-name{font-size:25px;font-weight:700;color:#172033}
-.account-status{color:#188b63;margin:8px 0}
-.account-action{background:#315fe5;color:#fff;border:0;border-radius:7px;padding:12px 16px;margin:4px;font-weight:700}
-.account-field{padding:0 16px;margin:14px 0;text-align:left}
-.account-field label{display:block;color:#273449;margin-bottom:6px}
-.account-field input{background:#e8eaf0;color:#303846;border:1px solid #d9deea;border-radius:8px;padding:14px;font-family:Arial,sans-serif}
-.account-security-note{margin:14px 16px;padding:14px;border-radius:8px;background:#edf2ff;color:#36445a;font-size:14px;line-height:1.6}
-@media(max-width:760px){.account-dashboard{grid-template-columns:1fr;margin:16px 8px}.account-sidebar{order:0}.account-main{order:1}.account-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.account-menu-label{grid-column:1/-1}.account-profile-name{font-size:20px}}
-
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#050807;color:#d7ffe6;font-family:Arial,sans-serif}
+main{width:min(100%,620px);padding:28px;background:#08120d;border:1px solid #176638;border-radius:16px;box-shadow:0 0 28px #00ff6620}
+h1{margin-top:0;color:#39ff88;text-align:center}
+p{color:#a7cdb5;line-height:1.6}
+label{display:block;margin:22px 0 8px;font-weight:700}
+input{width:100%;padding:15px;border:1px solid #176638;border-radius:8px;background:#030906;color:#baffd0;font-size:16px}
+button{width:100%;margin-top:12px;padding:14px;border:0;border-radius:8px;background:#087b3a;color:white;font-size:15px;font-weight:700;cursor:pointer}
+button:hover{background:#0b8244}
+#status{min-height:48px;padding:12px;background:#030906;border-radius:8px;overflow-wrap:anywhere}
+small{color:#91ad9a}
 </style>
 </head>
-<body id="top">
-<nav>
-<strong>MY PROJECT</strong>
-<a href="#about">About</a>
-</nav>
+<body>
 <main>
-<h1>Welcome to My Website</h1>
-<p>My personal website hosted with GitHub Pages.</p>
-<a class="btn" href="#tools">Get Started</a>
-<a class="btn" href="https://github.com/raymartm805-boop/my-termux-project" target="_blank" rel="noopener">GitHub</a>
+<h1>PUBLIC PROFILE VIEWER</h1>
+<p>Enter a public profile URL. This tool identifies the platform and opens the public profile. It does not copy an account, impersonate its owner, access private content, or collect login details.</p>
+<label for="profileUrl">Account profile URL</label>
+<input id="profileUrl" type="url" inputmode="url" placeholder="https://www.example.com/username" autocomplete="url">
+<button id="openProfile" type="button">OPEN PUBLIC PROFILE</button>
+<p id="status" role="status" aria-live="polite">Waiting for a public profile link.</p>
+<small>Automatic profile details and feed previews depend on each platform's official API and public-embed permissions.</small>
 </main>
-<section id="tools">
-<div class="panel">
-<h2>Security Resources</h2>
-<p>Quick links to official websites and account security resources.</p>
-<div class="grid">
-<a class="tool-link" href="https://www.instagram.com/" target="_blank" rel="noopener">[1] Instagram</a>
-<a class="tool-link" href="https://www.facebook.com/" target="_blank" rel="noopener">[2] Facebook</a>
-<a class="tool-link" href="https://mail.google.com/" target="_blank" rel="noopener">[3] Gmail</a>
-<a class="tool-link" href="https://mail.google.com/" target="_blank" rel="noopener">[4] Gmail (simple)</a>
-<a class="tool-link" href="https://x.com/" target="_blank" rel="noopener">[5] Twitter / X</a>
-<a class="tool-link" href="https://www.snapchat.com/" target="_blank" rel="noopener">[6] Snapchat</a>
-<a class="tool-link" href="https://www.snapchat.com/" target="_blank" rel="noopener">[7] Snapchat (simple)</a>
-<a class="tool-link" href="https://store.steampowered.com/" target="_blank" rel="noopener">[8] Steam</a>
-<a class="tool-link" href="https://www.dropbox.com/" target="_blank" rel="noopener">[9] Dropbox</a>
-<a class="tool-link" href="https://www.linkedin.com/" target="_blank" rel="noopener">[10] LinkedIn</a>
-<a class="tool-link" href="https://www.playstation.com/" target="_blank" rel="noopener">[11] PlayStation</a>
-<a class="tool-link" href="https://www.paypal.com/" target="_blank" rel="noopener">[12] PayPal</a>
-<a class="tool-link" href="https://discord.com/" target="_blank" rel="noopener">[13] Discord</a>
-<a class="tool-link" href="https://www.spotify.com/" target="_blank" rel="noopener">[14] Spotify</a>
-<a class="tool-link" href="https://www.blockchain.com/" target="_blank" rel="noopener">[15] Blockchain</a>
-<a class="tool-link" href="https://www.riotgames.com/" target="_blank" rel="noopener">[16] Riot Games</a>
-<a class="tool-link" href="https://www.rockstargames.com/" target="_blank" rel="noopener">[17] Rockstar Games</a>
-<a class="tool-link" href="https://ask.fm/" target="_blank" rel="noopener">[18] Ask.fm</a>
-<a class="tool-link" href="https://www.hostinger.com/" target="_blank" rel="noopener">[19] Web Hosting</a>
-<a class="tool-link" href="#url-checker">[20] URL Inspector</a>
-<a class="tool-link" href="https://gamehag.com/" target="_blank" rel="noopener">[21] Gamehag</a>
-<a class="tool-link" href="https://mega.io/" target="_blank" rel="noopener">[22] Mega</a>
-<a class="tool-link" href="#top">[00] EXIT / Back to Top</a>
-</div>
-</div>
-
-<div class="panel" id="cyber-console">
-<h2 class="cyber-title">ROOT ACCESS // CYBER CONSOLE</h2>
-<p>Interactive security-interface animation and public profile preview.</p>
-<div class="terminal" id="terminalLog" aria-live="polite">[SYSTEM] Console initialized. Awaiting operator input...</div>
-<div class="progress-track" aria-label="Interface animation progress"><div class="progress-fill" id="scanProgress"></div></div>
-<div class="status-line" id="scanStatus">STATUS: IDLE · No device or account is being accessed.</div>
-<button type="button" id="scanButton">START SECURITY SEQUENCE</button>
-<p><small>Sequence is a local visual simulation. It does not hack, access, or scan an account or device.</small></p>
-</div>
-<div class="panel" id="profile-preview">
-<h2 class="cyber-title">PUBLIC PROFILE IMAGE LOOKUP</h2>
-<p>Enter a public GitHub profile URL or username to display its publicly available avatar. Other platforms may block automatic image lookup.</p>
-<input id="profileInput" type="text" placeholder="https://github.com/username or username" autocomplete="off">
-<button type="button" id="profileButton">LOAD PUBLIC AVATAR</button>
-<div class="profile-row" style="margin-top:16px">
-<img class="avatar" id="profileAvatar" alt="Public profile avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='100%25' height='100%25' fill='%230d1b12'/%3E%3Ctext x='50%25' y='55%25' font-size='36' text-anchor='middle' fill='%2339ff88'%3E?%3C/text%3E%3C/svg%3E">
-<div><strong id="profileName">NO PROFILE LOADED</strong><p id="profileDetails">Public avatar preview will appear here.</p></div>
-</div>
-<p><small>Only public profile information is requested. No login, password, private account data, or bypass is involved.</small></p>
-</div>
-
-
-<div class="account-dashboard" id="account-dashboard">
- <aside class="account-sidebar">
-  <h3>Action Menu</h3>
-  <div class="account-menu">
-   <a class="account-menu-item active" href="#account-dashboard">⌂ &nbsp; Dashboard</a>
-   <div class="account-menu-label">Profile Data</div>
-   <a class="account-menu-item" href="#account-security">◉ &nbsp; Public Profile</a>
-   <a class="account-menu-item" href="#account-security">♧ &nbsp; Notifications</a>
-   <a class="account-menu-item" href="#account-security">▤ &nbsp; Messages</a>
-   <a class="account-menu-item" href="#account-security">▧ &nbsp; Activity Review</a>
-   <div class="account-menu-label">Main Settings</div>
-   <a class="account-menu-item" href="#account-security">＠ &nbsp; Privacy</a>
-   <a class="account-menu-item" href="#account-security">◇ &nbsp; Security Status</a>
-   <a class="account-menu-item" href="#account-security">⚙ &nbsp; More Settings</a>
-  </div>
- </aside>
- <div class="account-main">
-  <div class="account-main-card">
-   <h2>Account Information</h2>
-   <div class="account-profile-head">
-    <img class="account-profile-avatar" id="dashboardAvatar" alt="Public profile picture" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='100%25' height='100%25' fill='%23dce3ef'/%3E%3Ctext x='50%25' y='58%25' font-size='38' text-anchor='middle' fill='%236b7890'%3E?%3C/text%3E%3C/svg%3E">
-    <div style="flex:1;min-width:200px">
-     <div class="account-profile-name" id="dashboardName">Balansag Fatima Carpin</div>
-     <div class="account-status" id="dashboardConnection">Status: awaiting public profile check</div>
-     <button class="account-action" type="button" id="dashboardCheck">Check Profile Details</button>
-     <button class="account-action" type="button" id="dashboardView">View Public Profile</button>
-    </div>
-   </div>
-   <div class="account-field"><label for="dashboardFullName">Full Name</label><input id="dashboardFullName" value="Balansag Fatima Carpin" readonly></div>
-   <div class="account-field"><label for="dashboardProfileUrl">Profile Link</label><input id="dashboardProfileUrl" type="url" placeholder="Paste Facebook, Instagram, TikTok, GitHub, or other profile link" autocomplete="url"><button class="account-action" type="button" id="loadDashboardProfile">LOAD PUBLIC PROFILE</button><p id="dashboardLookupHint" aria-live="polite">Paste a profile link. Available public details depend on the platform.</p></div>
-   <div class="account-field"><label>Account Status</label><input id="dashboardAccountStatus" value="Not checked — public information only" readonly></div>
-  </div>
-  <div class="account-main-card" id="account-security">
-   <h2>Profile Security Settings</h2>
-   <div class="account-field"><label>Password Status</label><input value="Private — not accessible" readonly></div>
-   <div class="account-field"><label>Account Access</label><input value="Not authorized — no account access" readonly></div>
-   <div class="account-field"><label>Privacy Status</label><input value="PROTECTED" readonly></div>
-   <div class="account-security-note">This dashboard can display public profile details and a public profile picture when supported. It cannot retrieve passwords, enter private accounts, or change account settings.</div>
-   <div style="padding:0 16px"><button class="account-action" type="button" id="dashboardSecurity">Check Security Status</button></div>
-   <p id="dashboardSecurityResult" style="padding:0 16px;color:#2459a6">Security status has not been checked.</p>
-  </div>
- </div>
-</div>
-
-<div class="panel" id="url-checker">
-<h2>URL Inspector</h2>
-<p>Checks the URL structure locally. It is not a live malware or website reputation scan.</p>
-<input id="urlInput" type="url" placeholder="https://example.com" autocomplete="url">
-<button type="button" id="inspectButton">Inspect URL</button>
-<p id="result" aria-live="polite">Enter a complete URL to inspect it.</p>
-</div>
-<div class="panel" id="about">
-<h2>About My Project</h2>
-<p>This website was created using HTML, CSS, and JavaScript. External service links open their official websites. This page does not collect account passwords or credentials.</p>
-<a class="btn" href="#top">Back to Top</a>
-</div>
-</section>
-<footer>© 2026 My Termux Project</footer>
 <script>
-
 (function(){
- const log=document.getElementById('terminalLog');
- const bar=document.getElementById('scanProgress');
- const status=document.getElementById('scanStatus');
- const button=document.getElementById('scanButton');
- if(button){
-  button.addEventListener('click',function(){
-   if(button.disabled)return;
-   button.disabled=true;log.textContent='';bar.style.width='0%';
-   const lines=[
-    '[01/15] BOOT :: Starting cyber-console interface...',
-    '[02/15] RUNTIME :: Checking browser-side JavaScript...',
-    '[03/15] MODULE :: Loading local interface components...',
-    '[04/15] INTEGRITY :: Checking page elements and controls...',
-    '[05/15] URL ENGINE :: Preparing local URL structure analyzer...',
-    '[06/15] SECURITY :: Checking HTTPS indicator logic...',
-    '[07/15] INPUT GUARD :: Confirming no password fields are collected...',
-    '[08/15] PRIVACY :: No account credentials requested...',
-    '[09/15] NETWORK GUARD :: Account-access requests are disabled...',
-    '[10/15] PROFILE MODULE :: Public-avatar lookup remains user-triggered...',
-    '[11/15] DATA CHECK :: No private account data is being retrieved...',
-    '[12/15] DEVICE GUARD :: No device scan or remote connection...',
-    '[13/15] AUDIT :: Reviewing local-only feature boundaries...',
-    '[14/15] FINAL CHECK :: Interface animation and progress display ready...',
-    '[15/15] COMPLETE :: Local visual sequence finished. No account was accessed.'
-   ];
-   let i=0;status.textContent='STATUS: STARTING LOCAL VISUAL SEQUENCE...';
-   log.textContent='[NOTICE] VISUAL SIMULATION ONLY — NO ACCOUNT ACCESS\\n';
-   const timer=setInterval(function(){
-    if(i<lines.length){log.textContent+=lines[i]+'\\n';log.scrollTop=log.scrollHeight;bar.style.width=Math.round(((i+1)/lines.length)*100)+'%';status.textContent='STATUS: '+Math.round(((i+1)/lines.length)*100)+'% · LOCAL INTERFACE CHECK';i++;}
-    else{clearInterval(timer);log.textContent+='[SAFE] No login, password, private profile, or device was accessed.\\n';log.scrollTop=log.scrollHeight;status.textContent='STATUS: COMPLETE · NO ACCOUNT ACCESS';button.disabled=false;}
-   },2000);
-  });
- }
- const profileInput=document.getElementById('profileInput');
- const profileButton=document.getElementById('profileButton');
- const dashboardProfileUrl=document.getElementById('dashboardProfileUrl');
- const dashboardLoad=document.getElementById('loadDashboardProfile');
- const dashboardHint=document.getElementById('dashboardLookupHint');
- if(dashboardLoad){dashboardLoad.addEventListener('click',function(){
-  const link=dashboardProfileUrl.value.trim();
-  if(!link){dashboardHint.textContent='Paste a public profile link first.';return;}
-  let parsed;try{parsed=new URL(link);}catch(e){dashboardHint.textContent='Invalid link. Include https://';return;}
-  if(!['http:','https:'].includes(parsed.protocol)){dashboardHint.textContent='Only http/https profile links are supported.';return;}
-  const host=parsed.hostname.toLowerCase().replace(/^www\\./,'');
-  const isHost=(domain)=>host===domain||host.endsWith('.'+domain);
-  const platform=isHost('facebook.com')?'Facebook':isHost('instagram.com')?'Instagram':isHost('tiktok.com')?'TikTok':isHost('github.com')?'GitHub':'Website';
-  dashboardHint.textContent=platform+' link detected. '+(platform==='GitHub'?'Loading publicly available GitHub profile details...':'This platform may restrict automatic profile/feed access; opening its public profile instead.');
-  if(profileInput)profileInput.value=link;
-  if(platform==='GitHub'&&profileButton){
-   profileButton.click();
-   document.getElementById('dashboardConnection').textContent='Status: public GitHub lookup requested';
-   document.getElementById('dashboardAccountStatus').value='Public GitHub information lookup requested';
-  }else{
-   document.getElementById('dashboardConnection').textContent='Status: public link detected — no account login';
-   document.getElementById('dashboardAccountStatus').value='Public link detected — platform access limited';
-   window.open(link,'_blank','noopener,noreferrer');
-  }
- });}
- if(dashboardProfileUrl&&profileInput){dashboardProfileUrl.addEventListener('input',function(){profileInput.value=dashboardProfileUrl.value;});}
- const dashboardCheck=document.getElementById('dashboardCheck');
- if(dashboardCheck&&dashboardLoad)dashboardCheck.addEventListener('click',function(){dashboardLoad.click();});
- const dashboardView=document.getElementById('dashboardView');
- if(dashboardView)dashboardView.addEventListener('click',function(){
-  const raw=dashboardProfileUrl?dashboardProfileUrl.value.trim():'';
-  try{const u=new URL(raw);if(['http:','https:'].includes(u.protocol))window.open(u.href,'_blank','noopener,noreferrer');else if(dashboardHint)dashboardHint.textContent='Enter a valid public profile link first.';}
-  catch(e){if(dashboardHint)dashboardHint.textContent='Enter a valid public profile link first.';}
+ const input=document.getElementById('profileUrl');
+ const button=document.getElementById('openProfile');
+ const status=document.getElementById('status');
+ button.addEventListener('click',function(){
+  const raw=input.value.trim();
+  if(!raw){status.textContent='Please paste a public profile URL.';return;}
+  let url;
+  try{url=new URL(raw);}catch(e){status.textContent='Invalid URL. Include https://';return;}
+  if(url.protocol!=='https:'&&url.protocol!=='http:'){status.textContent='Only http:// and https:// links are accepted.';return;}
+  const host=url.hostname.toLowerCase().replace(/^www\./,'');
+  const match=(domain)=>host===domain||host.endsWith('.'+domain);
+  let platform='Website';
+  if(match('facebook.com'))platform='Facebook';
+  else if(match('instagram.com'))platform='Instagram';
+  else if(match('tiktok.com'))platform='TikTok';
+  else if(match('github.com'))platform='GitHub';
+  else if(match('x.com')||match('twitter.com'))platform='X / Twitter';
+  status.textContent=platform+' public profile link recognized. Opening the supplied URL in a new tab.';
+  window.open(url.href,'_blank','noopener,noreferrer');
  });
- const dashboardSecurity=document.getElementById('dashboardSecurity');
- if(dashboardSecurity)dashboardSecurity.addEventListener('click',function(){const out=document.getElementById('dashboardSecurityResult');if(out)out.textContent='Security boundary check complete: no password, private data, or account access is requested or available.';});
- if(profileButton){
-  profileButton.addEventListener('click',async function(){
-   const value=profileInput.value.trim();
-   const name=document.getElementById('profileName');
-   const details=document.getElementById('profileDetails');
-   const avatar=document.getElementById('profileAvatar');
-   if(!value){name.textContent='MISSING INPUT';details.textContent='Enter a public GitHub username or profile URL.';return;}
-   let username=value.replace(/^https?:\/\/(www\.)?github\.com\//i,'').replace(/^@/,'').split(/[/?#]/)[0].trim();
-   if(!/^[a-zA-Z0-9-]{1,39}$/.test(username)){name.textContent='UNSUPPORTED PROFILE';details.textContent='Use a public GitHub username or a direct public image URL.';return;}
-   name.textContent='LOOKING UP '+username+'...';details.textContent='Requesting public GitHub profile data.';
-   try{
-    const response=await fetch('https://api.github.com/users/'+encodeURIComponent(username),{headers:{'Accept':'application/vnd.github+json'}});
-    if(!response.ok)throw new Error(response.status===404?'Public profile not found.':'Profile lookup unavailable. Try again later.');
-    const data=await response.json();
-    avatar.src=data.avatar_url;
-    name.textContent=data.name||data.login;
-    details.textContent='@'+data.login+' · Public GitHub profile · '+(data.public_repos??0)+' public repositories';
-    const dashAvatar=document.getElementById('dashboardAvatar');
-    const dashName=document.getElementById('dashboardName');
-    const dashFullName=document.getElementById('dashboardFullName');
-    const dashStatus=document.getElementById('dashboardConnection');
-    const dashAccountStatus=document.getElementById('dashboardAccountStatus');
-    if(dashAvatar)dashAvatar.src=data.avatar_url;
-    if(dashName)dashName.textContent=data.name||data.login;
-    if(dashFullName)dashFullName.value=data.name||data.login;
-    if(dashStatus)dashStatus.textContent='Status: public GitHub profile loaded';
-    if(dashAccountStatus)dashAccountStatus.value='Public profile loaded — no account access';
-   }catch(error){name.textContent='LOOKUP FAILED';details.textContent=error.message+' Automatic lookup is supported for public GitHub profiles only.';}
-  });
- }
-})();
-
-(function(){
- const field=document.getElementById('urlInput');
- const result=document.getElementById('result');
- document.getElementById('inspectButton').addEventListener('click',function(){
-  const raw=field.value.trim();
-  if(!raw){result.textContent='Please enter a URL first.';return;}
-  let parsed;
-  try{parsed=new URL(raw);}catch(e){result.textContent='Invalid URL. Include https:// or http://';return;}
-  if(parsed.protocol!=='https:'&&parsed.protocol!=='http:'){result.textContent='Unsupported URL protocol.';return;}
-  const warnings=[];
-  if(parsed.protocol!=='https:')warnings.push('The address does not use HTTPS.');
-  if(parsed.username||parsed.password)warnings.push('The URL contains embedded login information.');
-  if(parsed.hostname.startsWith('xn--')||parsed.hostname.includes('.xn--'))warnings.push('The domain uses punycode; check for lookalike characters.');
-  if(/^\\d{1,3}(\\.\\d{1,3}){3}$/.test(parsed.hostname))warnings.push('The host is an IP address rather than a regular domain name.');
-  result.textContent='Host: '+parsed.hostname+' | Protocol: '+parsed.protocol+' | '+(warnings.length?warnings.join(' '):'No obvious URL-structure warning found. This does not prove the website is safe.');
- });
+ input.addEventListener('keydown',function(event){if(event.key==='Enter')button.click();});
 })();
 </script>
 </body>
