@@ -52,9 +52,9 @@ if(!raw){phase.textContent='A PUBLIC PROFILE URL IS REQUIRED';box.style.display=
 let url;try{url=new URL(raw)}catch{box.style.display='block';phase.textContent='INVALID URL';addLog('Please include a valid https:// or http:// URL.');return;}
 if(!['https:','http:'].includes(url.protocol)){box.style.display='block';phase.textContent='UNSUPPORTED URL PROTOCOL';return;}
 const host=url.hostname.toLowerCase().replace(/^www\./,'');
-const isGitHub=host==='github.com'||host.endsWith('.github.com');
+const isGitHub=host==='github.com';
 const parts=url.pathname.split('/').filter(Boolean);
-const username=parts[0];
+const username=(isGitHub&&parts.length===1)?parts[0]:null;
 btn.disabled=true;box.style.display='block';bar.style.width='0%';percent.textContent='0%';phase.textContent='STARTING PUBLIC PROFILE CHECK...';
 const steps=[
 [8,'Validating the submitted public URL...'],
@@ -66,10 +66,10 @@ const steps=[
 [84,'Preparing the profile summary...'],
 [96,'Finalizing results...']
 ];
-let data=null,error='';
+let data=null;
 const request=(async()=>{
 if(isGitHub&&username){
-const response=await fetch('https://api.github.com/users/'+encodeURIComponent(username),{headers:{Accept:'application/vnd.github+json'}});
+const controller=new AbortController();\nconst timeout=setTimeout(()=>controller.abort(),12000);\nlet response;\ntry{response=await fetch('https://api.github.com/users/'+encodeURIComponent(username),{headers:{Accept:'application/vnd.github+json'},signal:controller.signal});}catch(err){if(err.name==='AbortError')throw new Error('The public profile request timed out. Please try again.');throw new Error('Network error. Check your connection and try again.');}finally{clearTimeout(timeout);}
 if(!response.ok)throw new Error(response.status===404?'Public GitHub user not found.':'GitHub public API unavailable (HTTP '+response.status+').');
 return await response.json();
 }
