@@ -6,52 +6,90 @@
 <meta name="theme-color" content="#050807">
 <title>Public Profile Viewer</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#050807;color:#d7ffe6;font-family:Arial,sans-serif}
-main{width:min(100%,620px);padding:28px;background:#08120d;border:1px solid #176638;border-radius:16px;box-shadow:0 0 28px #00ff6620}
-h1{margin-top:0;color:#39ff88;text-align:center}
-p{color:#a7cdb5;line-height:1.6}
-label{display:block;margin:22px 0 8px;font-weight:700}
-input{width:100%;padding:15px;border:1px solid #176638;border-radius:8px;background:#030906;color:#baffd0;font-size:16px}
-button{width:100%;margin-top:12px;padding:14px;border:0;border-radius:8px;background:#087b3a;color:white;font-size:15px;font-weight:700;cursor:pointer}
-button:hover{background:#0b8244}
-#status{min-height:48px;padding:12px;background:#030906;border-radius:8px;overflow-wrap:anywhere}
-small{color:#91ad9a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:22px;background:#040907;color:#d8ffe6;font-family:Arial,sans-serif}
+main{width:min(100%,720px);margin:30px auto;padding:25px;background:#08130d;border:1px solid #176638;border-radius:16px;box-shadow:0 0 30px #00ff6620}
+h1{text-align:center;color:#39ff88;letter-spacing:2px}.sub{color:#a7cdb5;line-height:1.6}
+label{display:block;margin:22px 0 8px;font-weight:bold}input{width:100%;padding:15px;border:1px solid #176638;border-radius:8px;background:#030906;color:#baffd0;font-size:16px}
+button,.profileLink{display:inline-block;text-align:center;width:100%;margin-top:12px;padding:14px;border:0;border-radius:8px;background:#087b3a;color:white;font-weight:bold;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}#progressBox{display:none;margin-top:22px;padding:16px;background:#030906;border:1px solid #14532d;border-radius:10px}
+#phase{color:#50ff91;font-weight:bold;margin-bottom:10px}#track{height:12px;background:#15251b;border-radius:20px;overflow:hidden}#bar{height:100%;width:0;background:linear-gradient(90deg,#087b3a,#4dff94);transition:width .35s}
+#percent{display:block;text-align:right;color:#8affb3;margin-top:7px;font-family:monospace}
+#log{margin-top:12px;min-height:100px;max-height:150px;overflow:auto;color:#8bd6a5;font:12px/1.7 monospace;white-space:pre-wrap}
+#result{display:none;margin-top:22px;padding:18px;background:#06100a;border:1px solid #176638;border-radius:10px;overflow-wrap:anywhere}
+.profileHead{display:flex;align-items:center;gap:15px;margin-bottom:15px}.avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid #39ff88}
+h2{color:#55ff98;margin:0 0 5px}.muted{color:#91ad9a}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.item{padding:11px;background:#0a1b11;border-radius:7px}.item b{display:block;color:#58ff9a;font-size:12px;margin-bottom:5px}.item span{overflow-wrap:anywhere}
+.notice{font-size:12px;color:#91ad9a;line-height:1.5;margin-top:16px}
+@media(max-width:480px){main{padding:18px}.grid{grid-template-columns:1fr}.profileHead{align-items:flex-start}}
 </style>
 </head>
 <body>
 <main>
 <h1>PUBLIC PROFILE VIEWER</h1>
-<p>Enter a public profile URL. This tool identifies the platform and opens the public profile. It does not copy an account, impersonate its owner, access private content, or collect login details.</p>
-<label for="profileUrl">Account profile URL</label>
-<input id="profileUrl" type="url" inputmode="url" placeholder="https://www.example.com/username" autocomplete="url">
-<button id="openProfile" type="button">OPEN PUBLIC PROFILE</button>
-<p id="status" role="status" aria-live="polite">Waiting for a public profile link.</p>
-<small>Automatic profile details and feed previews depend on each platform's official API and public-embed permissions.</small>
+<p class="sub">Paste a public profile URL. The viewer checks only information that the platform makes available through permitted public endpoints. It does not hack, clone, impersonate, or access private accounts.</p>
+<label for="profileUrl">PUBLIC ACCOUNT URL</label>
+<input id="profileUrl" type="url" inputmode="url" placeholder="https://github.com/username" autocomplete="url">
+<button id="scan" type="button">ANALYZE PUBLIC PROFILE</button>
+<section id="progressBox" aria-live="polite">
+<div id="phase">INITIALIZING PUBLIC DATA CHECK...</div>
+<div id="track"><div id="bar"></div></div>
+<span id="percent">0%</span>
+<div id="log"></div>
+</section>
+<section id="result"></section>
+<p class="notice">The progress animation represents the steps performed by this page; it is not a hacking operation. Full feeds, private details, and restricted profile data are not available through this viewer. For platforms without an accessible official public endpoint, the original profile link is provided.</p>
 </main>
 <script>
-(function(){
- const input=document.getElementById('profileUrl');
- const button=document.getElementById('openProfile');
- const status=document.getElementById('status');
- button.addEventListener('click',function(){
-  const raw=input.value.trim();
-  if(!raw){status.textContent='Please paste a public profile URL.';return;}
-  let url;
-  try{url=new URL(raw);}catch(e){status.textContent='Invalid URL. Include https://';return;}
-  if(url.protocol!=='https:'&&url.protocol!=='http:'){status.textContent='Only http:// and https:// links are accepted.';return;}
-  const host=url.hostname.toLowerCase().replace(/^www\./,'');
-  const match=(domain)=>host===domain||host.endsWith('.'+domain);
-  let platform='Website';
-  if(match('facebook.com'))platform='Facebook';
-  else if(match('instagram.com'))platform='Instagram';
-  else if(match('tiktok.com'))platform='TikTok';
-  else if(match('github.com'))platform='GitHub';
-  else if(match('x.com')||match('twitter.com'))platform='X / Twitter';
-  status.textContent=platform+' public profile link recognized. Opening the supplied URL in a new tab.';
-  window.open(url.href,'_blank','noopener,noreferrer');
- });
- input.addEventListener('keydown',function(event){if(event.key==='Enter')button.click();});
+(()=>{
+const input=document.getElementById('profileUrl'),btn=document.getElementById('scan'),box=document.getElementById('progressBox'),bar=document.getElementById('bar'),phase=document.getElementById('phase'),percent=document.getElementById('percent'),log=document.getElementById('log'),result=document.getElementById('result');
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const safe=value=>String(value??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function addLog(s){log.textContent+='> '+s+'\n';log.scrollTop=log.scrollHeight;}
+function card(label,value){return '<div class="item"><b>'+safe(label)+'</b><span>'+safe(value||'—')+'</span></div>';}
+async function run(){
+const raw=input.value.trim();result.style.display='none';result.innerHTML='';log.textContent='';
+if(!raw){phase.textContent='A PUBLIC PROFILE URL IS REQUIRED';box.style.display='block';addLog('Paste a profile URL to continue.');return;}
+let url;try{url=new URL(raw)}catch{box.style.display='block';phase.textContent='INVALID URL';addLog('Please include a valid https:// or http:// URL.');return;}
+if(!['https:','http:'].includes(url.protocol)){box.style.display='block';phase.textContent='UNSUPPORTED URL PROTOCOL';return;}
+const host=url.hostname.toLowerCase().replace(/^www\./,'');
+const isGitHub=host==='github.com'||host.endsWith('.github.com');
+const parts=url.pathname.split('/').filter(Boolean);
+const username=parts[0];
+btn.disabled=true;box.style.display='block';bar.style.width='0%';percent.textContent='0%';phase.textContent='STARTING PUBLIC PROFILE CHECK...';
+const steps=[
+[8,'Validating the submitted public URL...'],
+[18,'Identifying the profile platform...'],
+[29,'Checking public endpoint availability...'],
+[42,'Requesting permitted public profile information...'],
+[56,'Reading fields returned by the platform...'],
+[70,'Organizing public profile details...'],
+[84,'Preparing the profile summary...'],
+[96,'Finalizing results...']
+];
+let data=null,error='';
+const request=(async()=>{
+if(isGitHub&&username){
+const response=await fetch('https://api.github.com/users/'+encodeURIComponent(username),{headers:{Accept:'application/vnd.github+json'}});
+if(!response.ok)throw new Error(response.status===404?'Public GitHub user not found.':'GitHub public API unavailable (HTTP '+response.status+').');
+return await response.json();
+}
+return null;
+})();
+try{
+for(const [p,msg] of steps){bar.style.width=p+'%';percent.textContent=p+'%';phase.textContent=msg.toUpperCase();addLog(msg);await wait(1150);}
+data=await request;
+bar.style.width='100%';percent.textContent='100%';phase.textContent='PUBLIC CHECK COMPLETE';addLog('Public data check finished.');
+if(data){
+result.innerHTML='<div class="profileHead">'+(data.avatar_url?'<img class="avatar" src="'+safe(data.avatar_url)+'" alt="Public avatar">':'')+'<div><h2>'+safe(data.name||data.login)+'</h2><div class="muted">@'+safe(data.login)+'</div></div></div><p>'+safe(data.bio||'No public bio provided.')+'</p><div class="grid">'+card('Name',data.name)+card('Username',data.login)+card('Company',data.company)+card('Location',data.location)+card('Website',data.blog)+card('Public repositories',data.public_repos)+card('Followers',data.followers)+card('Following',data.following)+card('Account created',data.created_at?new Date(data.created_at).toLocaleDateString():'—')+card('Public profile URL',data.html_url)+'</div><a class="profileLink" href="'+safe(data.html_url)+'" target="_blank" rel="noopener noreferrer">OPEN ORIGINAL GITHUB PROFILE</a><p class="notice">These are the public fields returned by GitHub’s public user endpoint. Private email, private repositories, messages, and private feed content are not included.</p>';
+}else{
+result.innerHTML='<h2>Public link recognized</h2><p>Platform: '+safe(host)+'</p><p>This platform does not provide a general public profile endpoint that this page can use to retrieve a complete profile. Open the original profile to view information available to visitors.</p><a class="profileLink" href="'+safe(url.href)+'" target="_blank" rel="noopener noreferrer">OPEN PUBLIC PROFILE</a>';
+}
+result.style.display='block';
+}catch(e){
+await request.catch(()=>{});phase.textContent='PUBLIC DATA REQUEST COULD NOT BE COMPLETED';addLog(e.message||'Request failed.');result.innerHTML='<h2>Unable to retrieve public profile data</h2><p>'+safe(e.message||'The public endpoint could not be reached.')+'</p><a class="profileLink" href="'+safe(url.href)+'" target="_blank" rel="noopener noreferrer">OPEN ORIGINAL PROFILE</a>';result.style.display='block';
+}finally{btn.disabled=false;}
+}
+btn.addEventListener('click',run);input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run();}});
 })();
 </script>
 </body>
