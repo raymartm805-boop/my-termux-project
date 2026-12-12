@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,36 +5,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Termux Project</title>
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #101827;
-  color: white;
-  text-align: center;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0f172a;
+ color:white;
 }
-header {
-  padding: 70px 20px;
+nav{
+ padding:20px;
+ background:#111827;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
 }
-h1 {
-  color: #38bdf8;
+nav a{color:#38bdf8;text-decoration:none}
+main{
+ text-align:center;
+ padding:90px 20px;
 }
-p {
-  color: #cbd5e1;
+h1{font-size:36px;color:#38bdf8}
+p{color:#cbd5e1;line-height:1.7}
+.btn{
+ display:inline-block;
+ background:#0284c7;
+ color:white;
+ padding:14px 25px;
+ border-radius:8px;
+ text-decoration:none;
+ margin:10px;
 }
-button {
-  background: #0284c7;
-  color: white;
-  border: none;
-  padding: 13px 25px;
-  border-radius: 8px;
+.btn:hover{background:#0369a1}
+section{
+ text-align:center;
+ padding:35px 15px;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#94a3b8;
+ background:#111827;
 }
 </style>
 </head>
 <body>
-<header>
-  <h1>Welcome to My Website</h1>
-  <p>My Termux Project hosted on GitHub.</p>
-  <button onclick="alert('Welcome!')">Get Started</button>
-</header>
+
+<nav>
+<strong>MY PROJECT</strong>
+<a href="#about">About</a>
+</nav>
+
+<main>
+<h1>Welcome to My Website</h1>
+<p>My personal website hosted with GitHub Pages.</p>
+<a class="btn" href="#about">Get Started</a>
+<a class="btn" href="https://github.com/raymartm805-boop/my-termux-project">GitHub</a>
+</main>
+
+<section id="about">
+<h2>About My Project</h2>
+<p>This website was created using HTML and CSS.</p>
+<a class="btn" href="#">Back to Top</a>
+</section>
+
+<footer>
+© 2026 My Termux Project
+</footer>
+
 </body>
 </html>
