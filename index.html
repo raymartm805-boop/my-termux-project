@@ -69,7 +69,10 @@ const steps=[
 let data=null;
 const request=(async()=>{
 if(isGitHub&&username){
-const controller=new AbortController();\nconst timeout=setTimeout(()=>controller.abort(),12000);\nlet response;\ntry{response=await fetch('https://api.github.com/users/'+encodeURIComponent(username),{headers:{Accept:'application/vnd.github+json'},signal:controller.signal});}catch(err){if(err.name==='AbortError')throw new Error('The public profile request timed out. Please try again.');throw new Error('Network error. Check your connection and try again.');}finally{clearTimeout(timeout);}
+const controller=new AbortController();
+const timeout=setTimeout(()=>controller.abort(),12000);
+let response;
+try{response=await fetch('https://api.github.com/users/'+encodeURIComponent(username),{headers:{Accept:'application/vnd.github+json'},signal:controller.signal});}catch(err){if(err.name==='AbortError')throw new Error('The public profile request timed out. Please try again.');throw new Error('Network error. Check your connection and try again.');}finally{clearTimeout(timeout);}
 if(!response.ok)throw new Error(response.status===404?'Public GitHub user not found.':'GitHub public API unavailable (HTTP '+response.status+').');
 return await response.json();
 }
