@@ -44,6 +44,26 @@ input{background:#030906;color:#baffd0;border-color:#176638}
 .avatar{width:104px;height:104px;border-radius:50%;object-fit:cover;border:2px solid #39ff88;box-shadow:0 0 20px #00ff6655;background:#101a13}
 #scanButton:disabled{opacity:.55;cursor:wait}
 
+
+/* ACCOUNT DASHBOARD - reference-inspired layout */
+.account-dashboard{max-width:1180px;margin:24px auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;text-align:left;color:#172033;font-family:Arial,sans-serif}
+.account-sidebar,.account-main-card{background:#f8faff;color:#172033;border:1px solid #dce5f7;border-radius:12px;box-shadow:0 4px 16px #0002;overflow:hidden}
+.account-sidebar h3,.account-main-card h2{color:#172033;text-align:center;margin:0;padding:22px 16px;border-bottom:1px solid #e4e8f0}
+.account-menu{padding:14px}.account-menu-label{color:#8792a5;font-size:13px;margin:20px 8px 8px}
+.account-menu-item{display:block;padding:13px 12px;margin:4px 0;border-radius:8px;color:#344054;text-decoration:none;font-family:Arial,sans-serif}
+.account-menu-item.active,.account-menu-item:hover{background:#edf2fc;color:#2459a6}
+.account-main{min-width:0}.account-main-card{margin-bottom:18px;padding-bottom:16px}
+.account-profile-head{margin:18px 16px;padding:20px;background:#edf2ff;border-radius:10px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.account-profile-avatar{width:112px;height:112px;object-fit:cover;border-radius:50%;background:#dce3ef;border:3px solid white}
+.account-profile-name{font-size:25px;font-weight:700;color:#172033}
+.account-status{color:#188b63;margin:8px 0}
+.account-action{background:#315fe5;color:#fff;border:0;border-radius:7px;padding:12px 16px;margin:4px;font-weight:700}
+.account-field{padding:0 16px;margin:14px 0;text-align:left}
+.account-field label{display:block;color:#273449;margin-bottom:6px}
+.account-field input{background:#e8eaf0;color:#303846;border:1px solid #d9deea;border-radius:8px;padding:14px;font-family:Arial,sans-serif}
+.account-security-note{margin:14px 16px;padding:14px;border-radius:8px;background:#edf2ff;color:#36445a;font-size:14px;line-height:1.6}
+@media(max-width:760px){.account-dashboard{grid-template-columns:1fr;margin:16px 8px}.account-sidebar{order:0}.account-main{order:1}.account-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.account-menu-label{grid-column:1/-1}.account-profile-name{font-size:20px}}
+
 </style>
 </head>
 <body id="top">
@@ -107,6 +127,51 @@ input{background:#030906;color:#baffd0;border-color:#176638}
 <div><strong id="profileName">NO PROFILE LOADED</strong><p id="profileDetails">Public avatar preview will appear here.</p></div>
 </div>
 <p><small>Only public profile information is requested. No login, password, private account data, or bypass is involved.</small></p>
+</div>
+
+
+<div class="account-dashboard" id="account-dashboard">
+ <aside class="account-sidebar">
+  <h3>Action Menu</h3>
+  <div class="account-menu">
+   <a class="account-menu-item active" href="#account-dashboard">⌂ &nbsp; Dashboard</a>
+   <div class="account-menu-label">Profile Data</div>
+   <a class="account-menu-item" href="#account-security">◉ &nbsp; Public Profile</a>
+   <a class="account-menu-item" href="#account-security">♧ &nbsp; Notifications</a>
+   <a class="account-menu-item" href="#account-security">▤ &nbsp; Messages</a>
+   <a class="account-menu-item" href="#account-security">▧ &nbsp; Activity Review</a>
+   <div class="account-menu-label">Main Settings</div>
+   <a class="account-menu-item" href="#account-security">＠ &nbsp; Privacy</a>
+   <a class="account-menu-item" href="#account-security">◇ &nbsp; Security Status</a>
+   <a class="account-menu-item" href="#account-security">⚙ &nbsp; More Settings</a>
+  </div>
+ </aside>
+ <div class="account-main">
+  <div class="account-main-card">
+   <h2>Account Information</h2>
+   <div class="account-profile-head">
+    <img class="account-profile-avatar" id="dashboardAvatar" alt="Public profile picture" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='100%25' height='100%25' fill='%23dce3ef'/%3E%3Ctext x='50%25' y='58%25' font-size='38' text-anchor='middle' fill='%236b7890'%3E?%3C/text%3E%3C/svg%3E">
+    <div style="flex:1;min-width:200px">
+     <div class="account-profile-name" id="dashboardName">Balansag Fatima Carpin</div>
+     <div class="account-status" id="dashboardConnection">Status: awaiting public profile check</div>
+     <button class="account-action" type="button" id="dashboardCheck">Check Profile Details</button>
+     <button class="account-action" type="button" id="dashboardView">View Public Profile</button>
+    </div>
+   </div>
+   <div class="account-field"><label for="dashboardFullName">Full Name</label><input id="dashboardFullName" value="Balansag Fatima Carpin" readonly></div>
+   <div class="account-field"><label for="dashboardProfileUrl">Page URL / Public Profile Link</label><input id="dashboardProfileUrl" placeholder="Paste a public profile link here"></div>
+   <div class="account-field"><label>Account Status</label><input id="dashboardAccountStatus" value="Not checked — public information only" readonly></div>
+  </div>
+  <div class="account-main-card" id="account-security">
+   <h2>Profile Security Settings</h2>
+   <div class="account-field"><label>Password Status</label><input value="Private — not accessible" readonly></div>
+   <div class="account-field"><label>Account Access</label><input value="Not authorized — no account access" readonly></div>
+   <div class="account-field"><label>Privacy Status</label><input value="PROTECTED" readonly></div>
+   <div class="account-security-note">This dashboard can display public profile details and a public profile picture when supported. It cannot retrieve passwords, enter private accounts, or change account settings.</div>
+   <div style="padding:0 16px"><button class="account-action" type="button" id="dashboardSecurity">Check Security Status</button></div>
+   <p id="dashboardSecurityResult" style="padding:0 16px;color:#2459a6">Security status has not been checked.</p>
+  </div>
+ </div>
 </div>
 
 <div class="panel" id="url-checker">
