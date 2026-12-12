@@ -3,74 +3,102 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
 <title>My Termux Project</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#0f172a;
- color:white;
-}
-nav{
- padding:20px;
- background:#111827;
- display:flex;
- justify-content:space-between;
- align-items:center;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:white}
+nav{padding:20px;background:#111827;display:flex;justify-content:space-between;align-items:center}
 nav a{color:#38bdf8;text-decoration:none}
-main{
- text-align:center;
- padding:90px 20px;
-}
+main{text-align:center;padding:70px 20px 35px}
 h1{font-size:36px;color:#38bdf8}
+h2{color:#38bdf8}
 p{color:#cbd5e1;line-height:1.7}
-.btn{
- display:inline-block;
- background:#0284c7;
- color:white;
- padding:14px 25px;
- border-radius:8px;
- text-decoration:none;
- margin:10px;
-}
-.btn:hover{background:#0369a1}
-section{
- text-align:center;
- padding:35px 15px;
-}
-footer{
- text-align:center;
- padding:25px;
- color:#94a3b8;
- background:#111827;
-}
+.btn,.tool-link,button{display:inline-block;background:#0284c7;color:white;padding:13px 18px;border:0;border-radius:8px;text-decoration:none;margin:6px;cursor:pointer;font-weight:bold}
+.btn:hover,.tool-link:hover,button:hover{background:#0369a1}
+section{text-align:center;padding:30px 15px;max-width:1000px;margin:auto}
+.panel{background:#111827;border:1px solid #263b55;border-radius:12px;padding:20px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}
+.tool-link{display:block;text-align:left;margin:0;background:#172b43}
+input{width:100%;padding:13px;border:1px solid #38536e;border-radius:8px;background:#0f172a;color:white;margin:8px 0}
+#result{overflow-wrap:anywhere;text-align:left;padding:12px;border-radius:8px;background:#0f172a}
+footer{text-align:center;padding:25px;color:#94a3b8;background:#111827;margin-top:25px}
+small{color:#94a3b8}
 </style>
 </head>
-<body>
-
+<body id="top">
 <nav>
 <strong>MY PROJECT</strong>
 <a href="#about">About</a>
 </nav>
-
 <main>
 <h1>Welcome to My Website</h1>
 <p>My personal website hosted with GitHub Pages.</p>
-<a class="btn" href="#about">Get Started</a>
-<a class="btn" href="https://github.com/raymartm805-boop/my-termux-project">GitHub</a>
+<a class="btn" href="#tools">Get Started</a>
+<a class="btn" href="https://github.com/raymartm805-boop/my-termux-project" target="_blank" rel="noopener">GitHub</a>
 </main>
-
-<section id="about">
+<section id="tools">
+<div class="panel">
+<h2>Security Resources</h2>
+<p>Quick links to official websites and account security resources.</p>
+<div class="grid">
+<a class="tool-link" href="https://www.instagram.com/" target="_blank" rel="noopener">[1] Instagram</a>
+<a class="tool-link" href="https://www.facebook.com/" target="_blank" rel="noopener">[2] Facebook</a>
+<a class="tool-link" href="https://mail.google.com/" target="_blank" rel="noopener">[3] Gmail</a>
+<a class="tool-link" href="https://mail.google.com/" target="_blank" rel="noopener">[4] Gmail (simple)</a>
+<a class="tool-link" href="https://x.com/" target="_blank" rel="noopener">[5] Twitter / X</a>
+<a class="tool-link" href="https://www.snapchat.com/" target="_blank" rel="noopener">[6] Snapchat</a>
+<a class="tool-link" href="https://www.snapchat.com/" target="_blank" rel="noopener">[7] Snapchat (simple)</a>
+<a class="tool-link" href="https://store.steampowered.com/" target="_blank" rel="noopener">[8] Steam</a>
+<a class="tool-link" href="https://www.dropbox.com/" target="_blank" rel="noopener">[9] Dropbox</a>
+<a class="tool-link" href="https://www.linkedin.com/" target="_blank" rel="noopener">[10] LinkedIn</a>
+<a class="tool-link" href="https://www.playstation.com/" target="_blank" rel="noopener">[11] PlayStation</a>
+<a class="tool-link" href="https://www.paypal.com/" target="_blank" rel="noopener">[12] PayPal</a>
+<a class="tool-link" href="https://discord.com/" target="_blank" rel="noopener">[13] Discord</a>
+<a class="tool-link" href="https://www.spotify.com/" target="_blank" rel="noopener">[14] Spotify</a>
+<a class="tool-link" href="https://www.blockchain.com/" target="_blank" rel="noopener">[15] Blockchain</a>
+<a class="tool-link" href="https://www.riotgames.com/" target="_blank" rel="noopener">[16] Riot Games</a>
+<a class="tool-link" href="https://www.rockstargames.com/" target="_blank" rel="noopener">[17] Rockstar Games</a>
+<a class="tool-link" href="https://ask.fm/" target="_blank" rel="noopener">[18] Ask.fm</a>
+<a class="tool-link" href="https://www.hostinger.com/" target="_blank" rel="noopener">[19] Web Hosting</a>
+<a class="tool-link" href="#url-checker">[20] URL Inspector</a>
+<a class="tool-link" href="https://gamehag.com/" target="_blank" rel="noopener">[21] Gamehag</a>
+<a class="tool-link" href="https://mega.io/" target="_blank" rel="noopener">[22] Mega</a>
+<a class="tool-link" href="#top">[00] EXIT / Back to Top</a>
+</div>
+</div>
+<div class="panel" id="url-checker">
+<h2>URL Inspector</h2>
+<p>Checks the URL structure locally. It is not a live malware or website reputation scan.</p>
+<input id="urlInput" type="url" placeholder="https://example.com" autocomplete="url">
+<button type="button" id="inspectButton">Inspect URL</button>
+<p id="result" aria-live="polite">Enter a complete URL to inspect it.</p>
+</div>
+<div class="panel" id="about">
 <h2>About My Project</h2>
-<p>This website was created using HTML and CSS.</p>
-<a class="btn" href="#">Back to Top</a>
+<p>This website was created using HTML, CSS, and JavaScript. External service links open their official websites. This page does not collect account passwords or credentials.</p>
+<a class="btn" href="#top">Back to Top</a>
+</div>
 </section>
-
-<footer>
-© 2026 My Termux Project
-</footer>
-
+<footer>© 2026 My Termux Project</footer>
+<script>
+(function(){
+ const field=document.getElementById('urlInput');
+ const result=document.getElementById('result');
+ document.getElementById('inspectButton').addEventListener('click',function(){
+  const raw=field.value.trim();
+  if(!raw){result.textContent='Please enter a URL first.';return;}
+  let parsed;
+  try{parsed=new URL(raw);}catch(e){result.textContent='Invalid URL. Include https:// or http://';return;}
+  if(parsed.protocol!=='https:'&&parsed.protocol!=='http:'){result.textContent='Unsupported URL protocol.';return;}
+  const warnings=[];
+  if(parsed.protocol!=='https:')warnings.push('The address does not use HTTPS.');
+  if(parsed.username||parsed.password)warnings.push('The URL contains embedded login information.');
+  if(parsed.hostname.startsWith('xn--')||parsed.hostname.includes('.xn--'))warnings.push('The domain uses punycode; check for lookalike characters.');
+  if(/^\\d{1,3}(\\.\\d{1,3}){3}$/.test(parsed.hostname))warnings.push('The host is an IP address rather than a regular domain name.');
+  result.textContent='Host: '+parsed.hostname+' | Protocol: '+parsed.protocol+' | '+(warnings.length?warnings.join(' '):'No obvious URL-structure warning found. This does not prove the website is safe.');
+ });
+})();
+</script>
 </body>
 </html>
