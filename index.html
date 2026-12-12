@@ -24,6 +24,26 @@ input{width:100%;padding:13px;border:1px solid #38536e;border-radius:8px;backgro
 #result{overflow-wrap:anywhere;text-align:left;padding:12px;border-radius:8px;background:#0f172a}
 footer{text-align:center;padding:25px;color:#94a3b8;background:#111827;margin-top:25px}
 small{color:#94a3b8}
+
+/* CYBER CONSOLE THEME */
+body{background:#050807;color:#d7ffe6;font-family:Consolas,Monaco,monospace}
+nav,footer{background:#080f0c;border-color:#123d27}
+nav a,h1,h2{color:#39ff88}
+h1{letter-spacing:2px;text-shadow:0 0 14px #00ff66}
+p{color:#a7cdb5}
+.panel{background:#08120d;border:1px solid #176638;box-shadow:0 0 18px #00ff6615}
+.btn,.tool-link,button{background:#075b31;color:#d9ffe7;border:1px solid #20b65b}
+.btn:hover,.tool-link:hover,button:hover{background:#0b8244}
+input{background:#030906;color:#baffd0;border-color:#176638}
+.cyber-title{color:#52ff91;text-shadow:0 0 10px #00ff66}
+.terminal{background:#020503;border:1px solid #1a6a3b;border-radius:8px;padding:14px;text-align:left;min-height:170px;max-height:250px;overflow:auto;color:#62ff9b;font-size:12px;line-height:1.65;white-space:pre-wrap}
+.progress-track{height:13px;background:#14251b;border:1px solid #24633d;border-radius:20px;overflow:hidden;margin:14px 0}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#087b3a,#67ff9d);box-shadow:0 0 14px #00ff66;transition:width .35s}
+.status-line{color:#6effa1;font-size:12px}
+.profile-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;text-align:left}
+.avatar{width:104px;height:104px;border-radius:50%;object-fit:cover;border:2px solid #39ff88;box-shadow:0 0 20px #00ff6655;background:#101a13}
+#scanButton:disabled{opacity:.55;cursor:wait}
+
 </style>
 </head>
 <body id="top">
@@ -67,6 +87,28 @@ small{color:#94a3b8}
 <a class="tool-link" href="#top">[00] EXIT / Back to Top</a>
 </div>
 </div>
+
+<div class="panel" id="cyber-console">
+<h2 class="cyber-title">ROOT ACCESS // CYBER CONSOLE</h2>
+<p>Interactive security-interface animation and public profile preview.</p>
+<div class="terminal" id="terminalLog" aria-live="polite">[SYSTEM] Console initialized. Awaiting operator input...</div>
+<div class="progress-track" aria-label="Interface animation progress"><div class="progress-fill" id="scanProgress"></div></div>
+<div class="status-line" id="scanStatus">STATUS: IDLE · No device or account is being accessed.</div>
+<button type="button" id="scanButton">START SECURITY SEQUENCE</button>
+<p><small>Sequence is a local visual simulation. It does not hack, access, or scan an account or device.</small></p>
+</div>
+<div class="panel" id="profile-preview">
+<h2 class="cyber-title">PUBLIC PROFILE IMAGE LOOKUP</h2>
+<p>Enter a public GitHub profile URL or username to display its publicly available avatar. Other platforms may block automatic image lookup.</p>
+<input id="profileInput" type="text" placeholder="https://github.com/username or username" autocomplete="off">
+<button type="button" id="profileButton">LOAD PUBLIC AVATAR</button>
+<div class="profile-row" style="margin-top:16px">
+<img class="avatar" id="profileAvatar" alt="Public profile avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='100%25' height='100%25' fill='%230d1b12'/%3E%3Ctext x='50%25' y='55%25' font-size='36' text-anchor='middle' fill='%2339ff88'%3E?%3C/text%3E%3C/svg%3E">
+<div><strong id="profileName">NO PROFILE LOADED</strong><p id="profileDetails">Public avatar preview will appear here.</p></div>
+</div>
+<p><small>Only public profile information is requested. No login, password, private account data, or bypass is involved.</small></p>
+</div>
+
 <div class="panel" id="url-checker">
 <h2>URL Inspector</h2>
 <p>Checks the URL structure locally. It is not a live malware or website reputation scan.</p>
@@ -82,6 +124,57 @@ small{color:#94a3b8}
 </section>
 <footer>© 2026 My Termux Project</footer>
 <script>
+
+(function(){
+ const log=document.getElementById('terminalLog');
+ const bar=document.getElementById('scanProgress');
+ const status=document.getElementById('scanStatus');
+ const button=document.getElementById('scanButton');
+ if(button){
+  button.addEventListener('click',function(){
+   if(button.disabled)return;
+   button.disabled=true;log.textContent='';bar.style.width='0%';
+   const lines=[
+    '[BOOT] Initializing visual security console...',
+    '[CHECK] Loading local interface modules...',
+    '[CHECK] Verifying browser-side URL inspection module...',
+    '[NETWORK] No remote account connection requested.',
+    '[ANALYSIS] Reviewing local page configuration...',
+    '[STATUS] Public profile lookup module standing by...',
+    '[GUARD] No credentials or private data collected.',
+    '[DONE] Interface sequence completed. No account or device was accessed.'
+   ];
+   let i=0;status.textContent='STATUS: INITIALIZING LOCAL INTERFACE...';
+   const timer=setInterval(function(){
+    if(i<lines.length){log.textContent+=lines[i]+'\n';log.scrollTop=log.scrollHeight;bar.style.width=Math.round(((i+1)/lines.length)*100)+'%';status.textContent='STATUS: '+Math.round(((i+1)/lines.length)*100)+'% · LOCAL VISUAL SEQUENCE';i++;}
+    else{clearInterval(timer);status.textContent='STATUS: COMPLETE · VISUAL SEQUENCE ONLY';button.disabled=false;}
+   },2200);
+  });
+ }
+ const profileInput=document.getElementById('profileInput');
+ const profileButton=document.getElementById('profileButton');
+ if(profileButton){
+  profileButton.addEventListener('click',async function(){
+   const value=profileInput.value.trim();
+   const name=document.getElementById('profileName');
+   const details=document.getElementById('profileDetails');
+   const avatar=document.getElementById('profileAvatar');
+   if(!value){name.textContent='MISSING INPUT';details.textContent='Enter a public GitHub username or profile URL.';return;}
+   let username=value.replace(/^https?:\/\/(www\.)?github\.com\//i,'').replace(/^@/,'').split(/[/?#]/)[0].trim();
+   if(!/^[a-zA-Z0-9-]{1,39}$/.test(username)){name.textContent='UNSUPPORTED PROFILE';details.textContent='Use a public GitHub username or a direct public image URL.';return;}
+   name.textContent='LOOKING UP '+username+'...';details.textContent='Requesting public GitHub profile data.';
+   try{
+    const response=await fetch('https://api.github.com/users/'+encodeURIComponent(username),{headers:{'Accept':'application/vnd.github+json'}});
+    if(!response.ok)throw new Error(response.status===404?'Public profile not found.':'Profile lookup unavailable. Try again later.');
+    const data=await response.json();
+    avatar.src=data.avatar_url;
+    name.textContent=data.name||data.login;
+    details.textContent='@'+data.login+' · Public GitHub profile · '+(data.public_repos??0)+' public repositories';
+   }catch(error){name.textContent='LOOKUP FAILED';details.textContent=error.message+' Automatic lookup is supported for public GitHub profiles only.';}
+  });
+ }
+})();
+
 (function(){
  const field=document.getElementById('urlInput');
  const result=document.getElementById('result');
