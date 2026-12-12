@@ -135,20 +135,28 @@ input{background:#030906;color:#baffd0;border-color:#176638}
    if(button.disabled)return;
    button.disabled=true;log.textContent='';bar.style.width='0%';
    const lines=[
-    '[BOOT] Initializing visual security console...',
-    '[CHECK] Loading local interface modules...',
-    '[CHECK] Verifying browser-side URL inspection module...',
-    '[NETWORK] No remote account connection requested.',
-    '[ANALYSIS] Reviewing local page configuration...',
-    '[STATUS] Public profile lookup module standing by...',
-    '[GUARD] No credentials or private data collected.',
-    '[DONE] Interface sequence completed. No account or device was accessed.'
+    '[01/15] BOOT :: Starting cyber-console interface...',
+    '[02/15] RUNTIME :: Checking browser-side JavaScript...',
+    '[03/15] MODULE :: Loading local interface components...',
+    '[04/15] INTEGRITY :: Checking page elements and controls...',
+    '[05/15] URL ENGINE :: Preparing local URL structure analyzer...',
+    '[06/15] SECURITY :: Checking HTTPS indicator logic...',
+    '[07/15] INPUT GUARD :: Confirming no password fields are collected...',
+    '[08/15] PRIVACY :: No account credentials requested...',
+    '[09/15] NETWORK GUARD :: Account-access requests are disabled...',
+    '[10/15] PROFILE MODULE :: Public-avatar lookup remains user-triggered...',
+    '[11/15] DATA CHECK :: No private account data is being retrieved...',
+    '[12/15] DEVICE GUARD :: No device scan or remote connection...',
+    '[13/15] AUDIT :: Reviewing local-only feature boundaries...',
+    '[14/15] FINAL CHECK :: Interface animation and progress display ready...',
+    '[15/15] COMPLETE :: Local visual sequence finished. No account was accessed.'
    ];
-   let i=0;status.textContent='STATUS: INITIALIZING LOCAL INTERFACE...';
+   let i=0;status.textContent='STATUS: STARTING LOCAL VISUAL SEQUENCE...';
+   log.textContent='[NOTICE] VISUAL SIMULATION ONLY — NO ACCOUNT ACCESS\\n';
    const timer=setInterval(function(){
-    if(i<lines.length){log.textContent+=lines[i]+'\n';log.scrollTop=log.scrollHeight;bar.style.width=Math.round(((i+1)/lines.length)*100)+'%';status.textContent='STATUS: '+Math.round(((i+1)/lines.length)*100)+'% · LOCAL VISUAL SEQUENCE';i++;}
-    else{clearInterval(timer);status.textContent='STATUS: COMPLETE · VISUAL SEQUENCE ONLY';button.disabled=false;}
-   },2200);
+    if(i<lines.length){log.textContent+=lines[i]+'\\n';log.scrollTop=log.scrollHeight;bar.style.width=Math.round(((i+1)/lines.length)*100)+'%';status.textContent='STATUS: '+Math.round(((i+1)/lines.length)*100)+'% · LOCAL INTERFACE CHECK';i++;}
+    else{clearInterval(timer);log.textContent+='[SAFE] No login, password, private profile, or device was accessed.\\n';log.scrollTop=log.scrollHeight;status.textContent='STATUS: COMPLETE · NO ACCOUNT ACCESS';button.disabled=false;}
+   },2000);
   });
  }
  const profileInput=document.getElementById('profileInput');
