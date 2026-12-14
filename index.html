@@ -1,17 +1,58 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><title>Facebook Checker</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>Facebook Checker — Desktop Only</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#07111f;color:#eaf4ff;font:15px/1.55 system-ui;padding:20px}.wrap{max-width:980px;margin:auto}header,.card{background:#0d1b2d;border:1px solid #1d3650;border-radius:16px;padding:20px;margin-bottom:16px}h1{color:#38d9ff;margin:0}h2{font-size:18px}p,.muted{color:#9bb0c7}label{display:block;margin:12px 0 6px}select,textarea,input{width:100%;padding:12px;border-radius:9px;border:1px solid #29425d;background:#071321;color:#eaf4ff;font:inherit}textarea{min-height:120px}button{background:#1877f2;color:white;border:0;border-radius:9px;padding:12px 17px;margin:12px 8px 0 0;font-weight:bold}button.alt{background:#19334d}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.result{display:none;background:#071321;border:1px solid #29425d;border-radius:10px;padding:14px;margin-top:12px}.result.show{display:block}.warn{color:#ffd17d}.ok{color:#7ef0bd}.notice{border-left:3px solid #ffc45c;background:#251f15;padding:12px;color:#e8d7b4;font-size:13px;margin-top:16px}#preview{display:none;max-width:100%;max-height:220px;margin-top:12px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
-</style></head><body><main class="wrap"><header><h1>Facebook Checker</h1><p>Safe account-error diagnostics for Facebook, Instagram, TikTok, Gmail and Yahoo.</p></header>
-<div class="grid"><section class="card"><h2>01 · Error Message Analyzer</h2><label for="platform">Platform</label><select id="platform"><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>Gmail</option><option>Yahoo</option></select><label for="error">Paste error message or code</label><textarea id="error" placeholder="Example: 404, checkpoint_required, account disabled..."></textarea><button id="analyze">Analyze error</button><button class="alt" id="clear">Clear</button><div id="analysis" class="result" aria-live="polite"></div></section>
-<section class="card"><h2>02 · Public Link Inspector</h2><p class="muted">Checks URL format only. Browser CORS restrictions can prevent checking the remote HTTP status.</p><label for="url">Public profile/page URL</label><input id="url" type="url" placeholder="https://www.facebook.com/example"><button id="inspect">Inspect URL</button><div id="linkresult" class="result" aria-live="polite"></div></section>
+*{box-sizing:border-box}
+body{margin:0;background:#07111f;color:#eaf4ff;font:15px/1.55 system-ui;padding:20px}
+.wrap{max-width:980px;margin:auto}
+header,.card{background:#0d1b2d;border:1px solid #1d3650;border-radius:16px;padding:20px;margin-bottom:16px}
+h1{color:#38d9ff;margin:0}
+h2{font-size:18px}
+p,.muted{color:#9bb0c7}
+label{display:block;margin:12px 0 6px}
+select,textarea,input{width:100%;padding:12px;border-radius:9px;border:1px solid #29425d;background:#071321;color:#eaf4ff;font:inherit}
+textarea{min-height:120px}
+button{background:#1877f2;color:white;border:0;border-radius:9px;padding:12px 17px;margin:12px 8px 0 0;font-weight:bold;cursor:pointer}
+button.alt{background:#19334d}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.result{display:none;background:#071321;border:1px solid #29425d;border-radius:10px;padding:14px;margin-top:12px}
+.result.show{display:block}
+.warn{color:#ffd17d}
+.ok{color:#7ef0bd}
+.notice{border-left:3px solid #ffc45c;background:#251f15;padding:12px;color:#e8d7b4;font-size:13px;margin-top:16px}
+#preview{display:none;max-width:100%;max-height:220px;margin-top:12px}
+#device-block{display:none;min-height:70vh;align-items:center;justify-content:center;text-align:center;padding:24px}
+#device-block .panel{max-width:520px;background:#0d1b2d;border:1px solid #1d3650;border-radius:16px;padding:28px}
+#device-block h1{margin-bottom:12px}
+@media(max-width:767px){body{padding:12px}.wrap{display:none}#device-block{display:flex}}
+</style>
+</head>
+<body>
+<div id="device-block" role="status" aria-live="polite"><div class="panel"><h1>Desktop & Laptop Only</h1><p>Ang Facebook Checker ay available lamang sa desktop computer o laptop. Pakibuksan ang website gamit ang desktop o laptop browser.</p><p class="muted">Android, iPhone at iPad devices are not supported.</p></div></div>
+<main class="wrap" id="checker">
+<header><h1>Facebook Checker</h1><p>Safe error and checkpoint identification for Facebook, Instagram, TikTok, Gmail and Yahoo.</p><p class="muted">Desktop and laptop access only.</p></header>
+<div class="grid">
+<section class="card"><h2>01 · Error Message Analyzer</h2><label for="platform">Platform</label><select id="platform"><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>Gmail</option><option>Yahoo</option></select><label for="error">Paste error message or code</label><textarea id="error" placeholder="Example: 404, checkpoint_required, account disabled..."></textarea><button id="analyze">Analyze error</button><button class="alt" id="clear">Clear</button><div id="analysis" class="result" aria-live="polite"></div></section>
+<section class="card"><h2>02 · Public Link Inspector</h2><p class="muted">Checks URL format only. It cannot confirm whether an account exists or is disabled.</p><label for="url">Public profile/page URL</label><input id="url" type="url" placeholder="https://www.facebook.com/example"><button id="inspect">Inspect URL</button><div id="linkresult" class="result" aria-live="polite"></div></section>
 <section class="card"><h2>03 · Screenshot Preview</h2><p class="muted">Preview stays on this device; no upload is performed.</p><label for="shot">Choose screenshot</label><input id="shot" type="file" accept="image/*"><img id="preview" alt="Local screenshot preview"></section>
-<section class="card"><h2>04 · Official Recovery</h2><p>1. Open the official app or website directly.<br>2. Follow the displayed checkpoint or appeal instructions.<br>3. Use only official recovery pages.<br>4. For a 404, recheck the URL and whether the content was removed.</p><p><a href="https://www.facebook.com/help/" target="_blank" rel="noopener">Facebook Help Center</a> · <a href="https://www.facebook.com/login/identify/" target="_blank" rel="noopener">Find your account</a></p></section></div>
-<div class="notice"><b>Safety:</b> This tool cannot access private account records, confirm disabled status from a username alone, bypass checkpoints, or unlock accounts. Never enter passwords, OTPs, cookies or session tokens here. Not affiliated with Meta.</div></main>
+<section class="card"><h2>04 · Detection Scope</h2><p>This tool identifies visible error messages and classifies possible checkpoint or account-restriction wording.</p><p class="muted">It does not provide recovery instructions, access private account records, bypass checkpoints, or unlock accounts.</p></section>
+</div>
+<div class="notice"><b>Safety:</b> Never enter passwords, OTPs, cookies or session tokens here. The checker only analyzes text and URL format; it cannot verify private account status. Not affiliated with Meta, Google, TikTok or Yahoo.</div>
+</main>
 <script>
-const el=id=>document.getElementById(id);function show(id,title,tag,msg,warn){const x=el(id);x.className='result show';x.innerHTML='<b>'+title+'</b><p class="'+(warn?'warn':'ok')+'">'+tag+'</p><p>'+msg+'</p>'}
-el('analyze').onclick=()=>{const v=el('error').value.trim(),p=el('platform').value;if(!v){show('analysis','No error supplied','INPUT REQUIRED','Paste the exact error message.');return}const s=v.toLowerCase();let t='Unclassified error',tag='MORE DETAILS NEEDED',m='Check your connection, update the app and consult the official help center.',w=false;if(/404|page not found|content.*not available|link.*broken|doesn.t exist/.test(s)){t='Possible missing page';tag='404 / NOT FOUND';m='The URL may be incorrect, the content may have been removed, or visibility may be restricted. Recheck the link.';w=true}else if(/checkpoint|security check|verify.*identity|suspicious login/.test(s)){t='Security checkpoint';tag='VERIFICATION REQUIRED';m='Complete the security check only inside the official app or website. This tool cannot bypass it.';w=true}else if(/disabled|suspended|deactivated|restricted|account.*locked|temporarily blocked/.test(s)){t='Possible account restriction';tag='RESTRICTION MESSAGE';m='The wording suggests a restriction, but only '+p+' can confirm the account state. Use its official appeal flow.';w=true}else if(/password|incorrect login|wrong password/.test(s)){t='Sign-in issue';tag='LOGIN HELP';m='Use the official password reset flow. Do not enter your password or recovery code here.'}else if(/network|connection|timed out|server error|500|503/.test(s)){t='Connection or server issue';tag='TEMPORARY ERROR';m='Check your connection and retry later; the service may be temporarily unavailable.'}show('analysis',t,tag,m,w)};
+const mobileUA=/Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent);
+const narrowScreen=window.matchMedia('(max-width: 767px)').matches;
+if(mobileUA||narrowScreen){document.getElementById('checker').hidden=true;document.getElementById('device-block').style.display='flex'}
+const el=id=>document.getElementById(id);
+function show(id,title,tag,msg,warn){const x=el(id);x.className='result show';const b=document.createElement('b');b.textContent=title;const p1=document.createElement('p');p1.className=warn?'warn':'ok';p1.textContent=tag;const p2=document.createElement('p');p2.textContent=msg;x.replaceChildren(b,p1,p2)}
+el('analyze').onclick=()=>{const v=el('error').value.trim(),p=el('platform').value;if(!v){show('analysis','No error supplied','INPUT REQUIRED','Paste the exact error message.');return}const s=v.toLowerCase();let t='Unclassified error',tag='MORE DETAILS NEEDED',m='The error could not be classified from the supplied text.',w=false;if(/404|page not found|content.*not available|link.*broken|doesn.t exist/.test(s)){t='Possible missing page';tag='404 / NOT FOUND';m='The URL may be incorrect, the content may have been removed, or visibility may be restricted.';w=true}else if(/checkpoint|security check|verify.*identity|suspicious login/.test(s)){t='Security checkpoint';tag='CHECKPOINT DETECTED';m='The message contains wording commonly associated with a security checkpoint.';w=true}else if(/disabled|suspended|deactivated|restricted|account.*locked|temporarily blocked/.test(s)){t='Possible account restriction';tag='RESTRICTION MESSAGE';m='The wording suggests a possible restriction. Only '+p+' can confirm the account state.';w=true}else if(/password|incorrect login|wrong password/.test(s)){t='Sign-in error';tag='LOGIN ERROR';m='The message appears related to sign-in credentials.'}else if(/network|connection|timed out|server error|500|503/.test(s)){t='Connection or server error';tag='TECHNICAL ERROR';m='The message appears related to a network or service error.'}show('analysis',t,tag,m,w)};
 el('clear').onclick=()=>{el('error').value='';el('analysis').className='result'};
 el('inspect').onclick=()=>{let u;try{u=new URL(el('url').value.trim());if(!['http:','https:'].includes(u.protocol))throw 0}catch(e){show('linkresult','Invalid URL','CHECK LINK','Enter a full URL beginning with https://',true);return}const h=u.hostname.toLowerCase(),ok=['facebook.com','instagram.com','tiktok.com','google.com','gmail.com','yahoo.com'].some(d=>h===d||h.endsWith('.'+d));if(!ok){show('linkresult','Unsupported domain','DOMAIN CHECK','Use a link from Facebook, Instagram, TikTok, Google or Yahoo.',true);return}show('linkresult','URL format looks valid','FORMAT OK','Domain: '+h+'. This does not prove the profile exists or reveal account status.')};
 el('shot').onchange=e=>{const f=e.target.files[0],img=el('preview');if(!f){img.style.display='none';return}if(!f.type.startsWith('image/')||f.size>8*1024*1024){alert('Choose an image smaller than 8 MB.');e.target.value='';return}const r=new FileReader();r.onload=()=>{img.src=r.result;img.style.display='block'};r.readAsDataURL(f)};
-</script></body></html>
+</script>
+</body>
+</html>
